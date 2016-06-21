@@ -69,12 +69,12 @@ Access is through `get` and `set` methods. Let's add methods to `Foo` to get and
 
     int Foo::GetA() const
     {
-        return fields.get<Fields::A, int>();
+        return fields.get<Fields::a, int>();
     }
 
     void Foo::SetA(int x)
     {
-        fields.set<Fields::A>(x);
+        fields.set<Fields::a>(x);
     }
 
 The offsets and masks for all fields are computed at compile time so the performance should be identical to the structure laid out in the first case, except when asserts are enabled because of runtime checks to avoid assigning larger values to fields than they could hold. The library will assert (in an asserted build) if `a` is assigned a 29 bit value.
